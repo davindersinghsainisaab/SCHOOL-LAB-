@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Valley School</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:#f4f6f9;
+}
+
+header{
+background:#003366;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+nav{
+background:#0055aa;
+padding:10px;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.hero{
+background:url('school.jpg');
+background-size:cover;
+color:white;
+text-align:center;
+padding:100px 20px;
+}
+
+.container{
+padding:40px;
+}
+
+.section-title{
+color:#003366;
+margin-bottom:20px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 3px 8px rgba(0,0,0,0.2);
+}
+
+.library{
+background:white;
+padding:30px;
+margin-top:40px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+input{
+padding:10px;
+width:60%;
+margin-right:10px;
+}
+
+button{
+padding:10px 20px;
+background:#003366;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+table th,table td{
+border:1px solid #ccc;
+padding:10px;
+text-align:center;
+}
+
+footer{
+background:#003366;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Green Valley School</h1>
+<p>Quality Education for a Bright Future</p>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">About</a>
+<a href="#">Academics</a>
+<a href="#">Admissions</a>
+<a href="#">Library</a>
+<a href="#">Contact</a>
+</nav>
+
+<section class="hero">
+<h2>Welcome to Our School</h2>
+<p>Empowering students through education</p>
+</section>
+
+<div class="container">
+
+<h2 class="section-title">School Highlights</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Qualified Teachers</h3>
+<p>Highly experienced faculty dedicated to student success.</p>
+</div>
+
+<div class="card">
+<h3>Modern Classrooms</h3>
+<p>Smart classrooms with digital learning facilities.</p>
+</div>
+
+<div class="card">
+<h3>Sports Activities</h3>
+<p>Encouraging physical fitness and teamwork.</p>
+</div>
+
+</div>
+
+
+<!-- LIBRARY MANAGEMENT -->
+
+<div class="library">
+
+<h2>Library Management System</h2>
+
+<input type="text" id="searchBook" placeholder="Search Book">
+<button onclick="searchBook()">Search</button>
+
+<table id="libraryTable">
+
+<thead>
+<tr>
+<th>Book ID</th>
+<th>Book Name</th>
+<th>Author</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>101</td>
+<td>Mathematics Basics</td>
+<td>John Smith</td>
+<td>Available</td>
+<td><button onclick="issueBook(this)">Issue</button></td>
+</tr>
+
+<tr>
+<td>102</td>
+<td>Science Explorer</td>
+<td>Robert Brown</td>
+<td>Available</td>
+<td><button onclick="issueBook(this)">Issue</button></td>
+</tr>
+
+<tr>
+<td>103</td>
+<td>History of India</td>
+<td>A.K Sharma</td>
+<td>Available</td>
+<td><button onclick="issueBook(this)">Issue</button></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Green Valley School | All Rights Reserved</p>
+</footer>
+
+<script>
+
+function searchBook(){
+
+let input=document.getElementById("searchBook").value.toLowerCase();
+let table=document.getElementById("libraryTable");
+let rows=table.getElementsByTagName("tr");
+
+for(let i=1;i<rows.length;i++){
+
+let book=rows[i].getElementsByTagName("td")[1];
+
+if(book){
+
+let text=book.textContent || book.innerText;
+
+rows[i].style.display=text.toLowerCase().indexOf(input)>-1 ? "" : "none";
+
+}
+
+}
+
+}
+
+function issueBook(button){
+
+let row=button.parentElement.parentElement;
+row.cells[3].innerHTML="Issued";
+button.disabled=true;
+
+}
+
+</script>
+
+</body>
+</html>
